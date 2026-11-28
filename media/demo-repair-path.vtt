@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:12.290
+Hola, soy Daniel García Medina. En este vídeo presento la creación aplicada del sitio web Repair Path para la Actividad cuatro del curso Electiva uno, Diseño de aplicaciones web uno.
+
+2
+00:00:12.440 --> 00:00:30.534
+Este desarrollo da continuidad directa a la Actividad dos, donde diseñamos las maquetas de baja fidelidad y la paleta de colores en azul profundo, verde azulado y tonos arena. Ahora transformamos esas maquetas en una aplicación web funcional y responsiva de seis páginas.
+
+3
+00:00:30.684 --> 00:00:52.392
+Para la codificación utilizamos HTML cinco semántico, CSS tres con variables de alto contraste, el framework Bootstrap cinco para la rejilla fluida y JavaScript moderno. Empleamos tres familias tipográficas: Merriweather en títulos, Plus Jakarta Sans en párrafos y JetBrains Mono en códigos y tarifas.
+
+4
+00:00:52.542 --> 00:01:10.323
+En la página de inicio y en el catálogo de servicios se integra información real del taller Repair Path en Medellín, imágenes originales sin contenido de plantilla, tablas con colores de fondo y borde, listas ordenadas y no ordenadas, botones para copiar datos y guías de audio.
+
+5
+00:01:10.473 --> 00:01:28.846
+En la página Agendar cita el flujo de reserva es completamente interactivo. El usuario elige el servicio, selecciona un horario disponible en zona horaria de Colombia, verifica el resumen en vivo y genera un código único de confirmación que se guarda automáticamente en LocalStorage.
+
+6
+00:01:28.996 --> 00:01:46.287
+Luego, en Mi reserva, es posible consultar la cita recién creada o el ejemplo precargado, cambiar de horario o cancelar con confirmación visible. Además, el glosario técnico explica cada concepto de hardware y desarrollo web enlazado desde todo el portal.
+
+7
+00:01:46.437 --> 00:02:04.030
+Mediante pruebas automatizadas en Chromium verificamos que las seis páginas se adaptan desde trescientos veinte hasta mil doscientos ochenta píxeles sin desbordamientos, con contraste superior a cuatro coma cinco a uno según WCAG dos punto dos y cero enlaces rotos.
+
+8
+00:02:04.180 --> 00:02:23.175
+Finalmente, tras comparar servicios de hosting gratuito como Netlify, Vercel, Cloudflare Pages e InfinityFree, elegimos GitHub Pages por ofrecer certificado HTTPS automático, ausencia de publicidad y acceso permanente. Muchas gracias por su atención.
