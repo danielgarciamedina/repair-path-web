@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Repair Path - Lógica interactiva (Actividad 4)
-   Gestión de reservas en localStorage, botones de copiado y capítulos de vídeo.
+   Repair Path - Lógica interactiva
+   Gestión de citas en el navegador y botones de copiado rápido.
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'repair_path_reservas_v4';
+  const STORAGE_KEY = 'repair_path_reservas_v5';
 
   const CATALOGO_SERVICIOS = {
     diagnostico: {
@@ -14,40 +14,35 @@
       nombre: 'Diagnóstico integral de portátil',
       precio: 40000,
       precioTexto: 'COP 40.000',
-      duracion: '30 minutos',
-      garantia: 'Informe técnico por escrito (válido 15 días)'
+      duracion: '30 minutos'
     },
     mantenimiento: {
       id: 'mantenimiento',
       nombre: 'Mantenimiento preventivo y cambio de pasta térmica',
       precio: 95000,
       precioTexto: 'COP 95.000',
-      duracion: '90 minutos',
-      garantia: '60 días en mano de obra'
+      duracion: '90 minutos'
     },
     pantalla: {
       id: 'pantalla',
       nombre: 'Reemplazo de pantalla LED / IPS',
       precio: 280000,
       precioTexto: 'COP 280.000',
-      duracion: '120 minutos',
-      garantia: '90 días sobre el repuesto e instalación'
+      duracion: '120 minutos'
     },
     actualizacion: {
       id: 'actualizacion',
       nombre: 'Actualización de disco SSD NVMe y memoria RAM',
       precio: 120000,
       precioTexto: 'COP 120.000',
-      duracion: '60 minutos',
-      garantia: '90 días en instalación y migración'
+      duracion: '60 minutos'
     },
     datos: {
       id: 'datos',
       nombre: 'Respaldo y recuperación lógica de archivos',
       precio: 150000,
       precioTexto: 'COP 150.000',
-      duracion: '180 minutos',
-      garantia: 'Confidencialidad verificada y entrega en medio externo'
+      duracion: '180 minutos'
     }
   };
 
@@ -60,11 +55,10 @@
     fecha: '2026-12-04',
     hora: '09:00 - 09:30',
     zonaHoraria: 'Colombia (UTC-5)',
-    cliente: 'Daniel García Medina (Ejemplo académico)',
-    correo: 'contacto.ejemplo@repairpath.co',
-    equipo: 'Portátil Lenovo ThinkPad E14 · No enciende con batería',
-    estado: 'Confirmada',
-    creadaEn: '2026-11-28 15:30 UTC-5'
+    cliente: 'Camila Restrepo Gómez',
+    correo: 'camila.restrepo@correo.co',
+    equipo: 'Lenovo ThinkPad E14 · No enciende con batería',
+    estado: 'Confirmada'
   };
 
   function cargarReservas() {
@@ -80,7 +74,7 @@
         return parsed;
       }
     } catch (err) {
-      /* En entornos restringidos usar estado en memoria */
+      /* Respaldo en memoria si el navegador bloquea el almacenamiento */
     }
     return [Object.assign({}, RESERVA_INICIAL)];
   }
@@ -89,35 +83,10 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
     } catch (err) {
-      /* Ignorar si el almacenamiento local está deshabilitado */
+      /* Silencioso */
     }
   }
 
-  function reproducirTonoConfirmacion() {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.14);
-      gain.gain.setValueAtTime(0.06, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.3);
-    } catch (err) {
-      /* Audio opcional */
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     1. Botones de copiado rápido (facilidad para copiar cuando sea necesario)
-     ------------------------------------------------------------------------ */
   function initCopyButtons() {
     const liveRegion = document.getElementById('copy-live-region');
     document.querySelectorAll('.copy-btn').forEach(function (btn) {
@@ -174,28 +143,6 @@
     document.body.removeChild(ta);
   }
 
-  /* ------------------------------------------------------------------------
-     2. Controles de capítulos para el vídeo demostrativo
-     ------------------------------------------------------------------------ */
-  function initVideoChapters() {
-    document.querySelectorAll('[data-video-jump]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        const videoId = btn.getAttribute('data-video-target') || 'demo-video';
-        const seconds = Number(btn.getAttribute('data-video-jump') || 0);
-        const video = document.getElementById(videoId);
-        if (!video) return;
-        video.currentTime = seconds;
-        const playPromise = video.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(function () {});
-        }
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Flujo interactivo de reserva (reservar.html)
-     ------------------------------------------------------------------------ */
   function initBookingForm() {
     const form = document.getElementById('booking-form');
     if (!form) return;
@@ -207,12 +154,10 @@
     const clienteInput = document.getElementById('cliente-input');
     const correoInput = document.getElementById('correo-input');
     const equipoInput = document.getElementById('equipo-input');
-    const ejemploBtn = document.getElementById('btn-cargar-ejemplo');
     const errorBox = document.getElementById('booking-error');
     const confirmCard = document.getElementById('booking-confirmation');
     const formSection = document.getElementById('booking-form-section');
 
-    /* Resumen en vivo */
     const sumServicio = document.getElementById('sum-servicio');
     const sumPrecio = document.getElementById('sum-precio');
     const sumDuracion = document.getElementById('sum-duracion');
@@ -220,7 +165,6 @@
     const sumHora = document.getElementById('sum-hora');
     const sumEstado = document.getElementById('sum-estado');
 
-    /* Leer parámetro ?servicio= de la URL */
     const params = new URLSearchParams(window.location.search);
     const paramServ = params.get('servicio');
     if (paramServ && CATALOGO_SERVICIOS[paramServ]) {
@@ -277,29 +221,16 @@
       });
     });
 
-    if (ejemploBtn) {
-      ejemploBtn.addEventListener('click', function () {
-        serviceSelect.value = 'diagnostico';
-        dateInput.value = '2026-12-05';
-        const firstAvailable = document.querySelector('.slot-btn[data-slot]:not(:disabled)');
-        if (firstAvailable) firstAvailable.click();
-        clienteInput.value = 'Laura Restrepo Montoya';
-        correoInput.value = 'laura.ejemplo@repairpath.co';
-        equipoInput.value = 'Portátil Asus ZenBook 14 · Sobrecalentamiento al abrir varias aplicaciones';
-        actualizarResumen();
-      });
-    }
-
     form.addEventListener('submit', function (evt) {
       evt.preventDefault();
       if (!hiddenSlot.value) {
-        errorBox.textContent = 'Por favor, selecciona un horario disponible antes de confirmar la cita.';
+        errorBox.textContent = 'Selecciona un horario disponible antes de confirmar tu cita.';
         errorBox.classList.remove('d-none');
         errorBox.focus();
         return;
       }
       if (!clienteInput.value.trim() || !correoInput.value.trim() || !equipoInput.value.trim()) {
-        errorBox.textContent = 'Completa el nombre, el correo de contacto y la descripción breve del equipo.';
+        errorBox.textContent = 'Completa tu nombre, correo electrónico y la descripción breve del portátil.';
         errorBox.classList.remove('d-none');
         errorBox.focus();
         return;
@@ -322,15 +253,13 @@
         cliente: clienteInput.value.trim(),
         correo: correoInput.value.trim(),
         equipo: equipoInput.value.trim(),
-        estado: 'Confirmada',
-        creadaEn: new Date().toLocaleString('es-CO')
+        estado: 'Confirmada'
       };
 
       const lista = cargarReservas();
       lista.unshift(nuevaReserva);
       guardarReservas(lista);
 
-      /* Mostrar confirmación */
       document.getElementById('conf-codigo').textContent = nuevaReserva.codigo;
       document.getElementById('conf-servicio').textContent = nuevaReserva.servicioNombre;
       document.getElementById('conf-fecha').textContent = nuevaReserva.fecha + ' · ' + nuevaReserva.hora + ' (UTC-5)';
@@ -349,7 +278,6 @@
       formSection.classList.add('d-none');
       confirmCard.classList.remove('d-none');
       confirmCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      reproducirTonoConfirmacion();
     });
 
     const nuevaCitaBtn = document.getElementById('btn-nueva-reserva');
@@ -372,15 +300,11 @@
     actualizarResumen();
   }
 
-  /* ------------------------------------------------------------------------
-     4. Gestión y cancelación de reservas (mi-reserva.html)
-     ------------------------------------------------------------------------ */
   function initBookingManager() {
     const container = document.getElementById('reservas-lista');
     if (!container) return;
 
     const searchInput = document.getElementById('buscar-codigo');
-    const resetBtn = document.getElementById('btn-restaurar-ejemplo');
     const statusBanner = document.getElementById('manager-status');
 
     function renderLista(filtro) {
@@ -398,7 +322,7 @@
 
       if (filtradas.length === 0) {
         container.innerHTML =
-          '<div class="callout-sand"><strong>Sin coincidencias.</strong> No encontramos una reserva con ese código o nombre. Puedes consultar el código <span class="font-mono">RP-2026-0104</span> o agendar una cita nueva.</div>';
+          '<div class="callout-sand"><strong>Sin coincidencias.</strong> No encontramos una cita con ese código o nombre. Verifica tu referencia o agenda una nueva visita.</div>';
         return;
       }
 
@@ -408,8 +332,8 @@
           const badgeCls = esCancelada ? 'rp-badge rp-badge-danger' : 'rp-badge';
           const acciones = esCancelada
             ? '<a href="reservar.html?servicio=' + encodeURIComponent(r.servicioId) + '" class="btn-rp-primary btn-sm">Volver a agendar</a>'
-            : '<button type="button" class="btn-rp-secondary btn-reprogramar" data-codigo="' + r.codigo + '">Cambiar horario (+2 h)</button>' +
-              '<button type="button" class="btn-rp-danger btn-cancelar" data-codigo="' + r.codigo + '">Cancelar reserva</button>';
+            : '<button type="button" class="btn-rp-secondary btn-reprogramar" data-codigo="' + r.codigo + '">Cambiar horario</button>' +
+              '<button type="button" class="btn-rp-danger btn-cancelar" data-codigo="' + r.codigo + '">Cancelar cita</button>';
 
           return (
             '<article class="rp-card mb-3 ' + (esCancelada ? '' : 'rp-card-accent') + '">' +
@@ -417,7 +341,7 @@
                 '<div>' +
                   '<span class="' + badgeCls + '">' + escapeHtml(r.estado) + '</span>' +
                   '<h3 class="mt-2 mb-1">' + escapeHtml(r.servicioNombre) + '</h3>' +
-                  '<p class="mb-0 font-mono small text-secondary">Código: <strong>' + escapeHtml(r.codigo) + '</strong></p>' +
+                  '<p class="mb-0 font-mono small text-secondary">Referencia: <strong>' + escapeHtml(r.codigo) + '</strong></p>' +
                 '</div>' +
                 '<button type="button" class="copy-btn" data-copy-text="' + escapeHtml(r.codigo + ' - ' + r.servicioNombre + ' - ' + r.fecha + ' ' + r.hora) + '">Copiar referencia</button>' +
               '</div>' +
@@ -445,7 +369,7 @@
             item.hora = horarios[(idx + 1) % horarios.length];
             guardarReservas(all);
             if (statusBanner) {
-              statusBanner.textContent = 'Horario de la reserva ' + codigo + ' actualizado a ' + item.hora + ' (UTC-5).';
+              statusBanner.textContent = 'Horario de la cita ' + codigo + ' actualizado a ' + item.hora + ' (UTC-5).';
               statusBanner.classList.remove('d-none');
             }
             renderLista(searchInput ? searchInput.value : '');
@@ -462,7 +386,7 @@
             item.estado = 'Cancelada';
             guardarReservas(all);
             if (statusBanner) {
-              statusBanner.textContent = 'La reserva ' + codigo + ' cambió a estado Cancelada y el cupo quedó liberado.';
+              statusBanner.textContent = 'La cita ' + codigo + ' ha sido cancelada y el horario quedó libre.';
               statusBanner.classList.remove('d-none');
             }
             renderLista(searchInput ? searchInput.value : '');
@@ -474,19 +398,6 @@
     if (searchInput) {
       searchInput.addEventListener('input', function () {
         renderLista(searchInput.value);
-      });
-    }
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        const iniciales = [Object.assign({}, RESERVA_INICIAL)];
-        guardarReservas(iniciales);
-        if (searchInput) searchInput.value = '';
-        if (statusBanner) {
-          statusBanner.textContent = 'Se restauró la reserva de demostración RP-2026-0104 en estado Confirmada.';
-          statusBanner.classList.remove('d-none');
-        }
-        renderLista('');
       });
     }
 
@@ -504,7 +415,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initCopyButtons();
-    initVideoChapters();
     initBookingForm();
     initBookingManager();
   });

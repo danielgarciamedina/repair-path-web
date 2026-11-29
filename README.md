@@ -1,17 +1,13 @@
-# Repair Path — Sitio Web Funcional (Actividad 4)
+# Repair Path — Sitio Web
 
-- **Autor:** Daniel García Medina
-- **Curso:** Electiva I — Diseño de aplicaciones web I (`26102026_C2_202634`)
-- **Unidad:** Unidad de Aprendizaje II — Actividad 4: Herramientas para el desarrollo de la aplicación Web
-- **Tutora:** Diana Toquica
-- **Sitio en vivo (GitHub Pages):** https://danielgarciamedina.github.io/repair-path-web/
-- **Vídeo demostrativo directo (MP4):** https://danielgarciamedina.github.io/repair-path-web/media/demo-repair-path.mp4
-- **Página del proyecto y vídeo:** https://danielgarciamedina.github.io/repair-path-web/proyecto-video.html
+Sitio web de **Repair Path** (taller técnico especializado en diagnóstico, mantenimiento y actualización de portátiles en Medellín), desarrollado en HTML5, CSS3, Bootstrap 5 y JavaScript y alojado en GitHub Pages.
 
-## Contenido del sitio (6 páginas funcionales)
-1. `index.html` — Inicio, propuesta de valor, tabla de tarifas, listas, audio y vídeo.
-2. `servicios.html` — Catálogo completo de 5 servicios técnicos, fichas detalladas y matriz de garantías.
-3. `reservar.html` — Flujo interactivo de reserva en 3 pasos (UTC-5) con validación y persistencia en `localStorage`.
-4. `mi-reserva.html` — Consulta, reprogramación y cancelación funcional de reservas (incluye ejemplo `RP-2026-0104`).
-5. `glosario-ayuda.html` — Glosario técnico enlazado desde todo el sitio, evaluación de herramientas y preguntas frecuentes.
-6. `proyecto-video.html` — Vídeo demostrativo HD con subtítulos en español, evolución desde Actividad 2 y comparativa de hosting gratuito.
+- **Sitio en vivo:** https://danielgarciamedina.github.io/repair-path-web/
+
+## Páginas del sitio
+1. `index.html` — Inicio, propuesta de servicio, pasos de atención y tabla de tarifas.
+2. `servicios.html` — Catálogo de 5 servicios técnicos, protocolo y matriz de garantías.
+3. `reservar.html` — Agendamiento interactivo en 3 pasos (zona horaria Colombia UTC-5).
+4. `mi-reserva.html` — Consulta, reprogramación y cancelación de citas.
+5. `glosario-ayuda.html` — Glosario técnico de hardware, comparativa de mejoras y preguntas frecuentes.
+6. `nosotros.html` — Laboratorio técnico, estándares de calidad y sección para el vídeo demostrativo.

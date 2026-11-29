@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Consulta, reprograma o cancela tus reservas en Repair Path Medellín usando tu código de referencia.">
+  <meta name="description" content="Consulta, reprograma o cancela tus citas en Repair Path Medellín usando tu código de referencia.">
   <title>Mi Reserva y Seguimiento | Repair Path</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +16,8 @@
 
   <div class="academic-bar">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>ACTIVIDAD 4 · REPAIR PATH · GESTIÓN DE RESERVAS</span>
-      <span class="hide-xs">Ejemplo precargado RP-2026-0104 + citas creadas en el navegador</span>
+      <span>REPAIR PATH · GESTIÓN DE CITAS</span>
+      <span class="hide-xs">Consulta, cambia tu horario o cancela sin costo</span>
     </div>
   </div>
 
@@ -38,7 +38,7 @@
             <li class="nav-item"><a class="nav-link" href="reservar.html">Agendar cita</a></li>
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="mi-reserva.html">Mi reserva</a></li>
             <li class="nav-item"><a class="nav-link" href="glosario-ayuda.html">Glosario y ayuda</a></li>
-            <li class="nav-item"><a class="nav-link" href="proyecto-video.html">Proyecto y vídeo</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
           </ul>
         </div>
       </div>
@@ -49,20 +49,16 @@
     <div class="container">
       <section class="row g-4 align-items-center mb-4">
         <div class="col-lg-7">
-          <span class="eyebrow">Autogestión de citas · Estado en tiempo real</span>
+          <span class="eyebrow">Autogestión de citas · Seguimiento en línea</span>
           <h1 class="mb-2">Consulta, reprograma o cancela tu reserva.</h1>
           <p class="lead-copy mb-3">
-            A diferencia de la Actividad 2, donde el estado era fijo, ahora puedes cambiar de horario o cancelar una cita y verificar cómo el estado persiste en <a class="term-link" href="glosario-ayuda.html#term-localstorage">LocalStorage</a>.
+            Busca tu orden por código de referencia o nombre para verificar el bloque horario asignado, cambiar de franja o liberar tu cupo sin penalización.
           </p>
-          <div class="copy-box">
-            <p id="ref-demo" class="copy-code-text">Referencia de demostración precargada: RP-2026-0104</p>
-            <button type="button" class="copy-btn" data-copy-text="RP-2026-0104">Copiar código</button>
-          </div>
         </div>
         <div class="col-lg-5">
           <figure class="rp-figure">
             <img src="assets/img/hero-taller.jpg" alt="Técnico realizando seguimiento de diagnóstico de portátil en banco de trabajo." width="1280" height="720">
-            <figcaption>Trazabilidad transparente desde la reserva hasta la entrega verificada del portátil.</figcaption>
+            <figcaption>Trazabilidad transparente desde la recepción hasta la entrega verificada del portátil.</figcaption>
           </figure>
         </div>
       </section>
@@ -70,17 +66,16 @@
       <!-- Buscador y panel interactivo de reservas -->
       <section class="rp-card mb-5" aria-labelledby="titulo-panel-reservas">
         <div class="row g-3 align-items-end mb-4">
-          <div class="col-md-6">
-            <label for="buscar-codigo" class="form-label fw-bold">Filtrar por código, cliente o servicio</label>
+          <div class="col-md-7">
+            <label for="buscar-codigo" class="form-label fw-bold">Buscar por código, nombre o servicio</label>
             <input type="search" id="buscar-codigo" class="form-control border-secondary" placeholder="Ej. RP-2026-0104 o Diagnóstico">
           </div>
-          <div class="col-md-6 d-flex flex-wrap gap-2 justify-content-md-end">
-            <a href="reservar.html" class="btn-rp-primary">Nueva reserva</a>
-            <button type="button" id="btn-restaurar-ejemplo" class="btn-rp-secondary">Restaurar ejemplo</button>
+          <div class="col-md-5 d-flex flex-wrap gap-2 justify-content-md-end">
+            <a href="reservar.html" class="btn-rp-primary">Agendar nueva cita</a>
           </div>
         </div>
 
-        <h2 id="titulo-panel-reservas" class="h4 mb-3">Reservas guardadas en este navegador</h2>
+        <h2 id="titulo-panel-reservas" class="h4 mb-3">Tus citas registradas</h2>
         <div id="manager-status" class="callout-teal mb-3 d-none" role="status" aria-live="polite"></div>
         <div id="reservas-lista"></div>
       </section>
@@ -91,13 +86,13 @@
         <h2 id="titulo-estados" class="mb-3">Significado de cada estado de la orden de servicio</h2>
         <div class="rp-table-wrap">
           <table class="rp-table">
-            <caption>Etapas operativas de una cita y acciones disponibles para el usuario en cada fase.</caption>
+            <caption>Etapas operativas de una cita y acciones disponibles para el cliente en cada fase.</caption>
             <thead>
               <tr>
                 <th scope="col">Estado</th>
                 <th scope="col">Descripción técnica</th>
                 <th scope="col">Tiempo típico</th>
-                <th scope="col">Acciones permitidas</th>
+                <th scope="col">Acciones disponibles</th>
               </tr>
             </thead>
             <tbody>
@@ -136,41 +131,40 @@
         </div>
       </section>
 
-      <!-- Listas ordenadas y no ordenadas + Multimedia -->
-      <section class="row g-4" aria-label="Políticas de cancelación y guía multimedia">
+      <!-- Políticas y Audio -->
+      <section class="row g-4" aria-label="Políticas de cancelación y guía en audio">
         <div class="col-lg-6">
           <div class="rp-card">
             <h2 class="h4 mb-3">Cómo modificar o cancelar una cita</h2>
             <div class="sub-block">
-              <p class="small mb-2"><strong>Procedimiento paso a paso:</strong></p>
+              <p class="small mb-2"><strong>Pasos rápidos:</strong></p>
               <ol class="rp-list-ol mb-0">
                 <li>Ubica tu tarjeta de reserva mediante el código <span class="font-mono">RP-2026-XXXX</span>.</li>
-                <li>Pulsa <strong>Cambiar horario</strong> para mover el bloque al siguiente turno libre.</li>
-                <li>Si no puedes asistir, selecciona <strong>Cancelar reserva</strong> (borde rojo ladrillo de alta visibilidad según <a class="term-link" href="glosario-ayuda.html#term-wcag">WCAG 2.2</a>).</li>
+                <li>Pulsa <strong>Cambiar horario</strong> para mover la visita al siguiente turno libre.</li>
+                <li>Si no puedes asistir, selecciona <strong>Cancelar cita</strong> para liberar el cupo.</li>
               </ol>
             </div>
             <h3 class="h6 mt-3">Condiciones de atención</h3>
             <ul class="rp-list-ul mb-0">
-              <li>La reprogramación y la cancelación son completamente gratuitas.</li>
-              <li>Los equipos diagnosticados se entregan únicamente al titular o persona autorizada.</li>
-              <li>El botón <em>Restaurar ejemplo</em> permite reiniciar el estado de demostración en cualquier momento.</li>
+              <li>Tanto la reprogramación como la cancelación son completamente gratuitas.</li>
+              <li>Los equipos se entregan únicamente al titular presentando el código de referencia.</li>
+              <li>Conservamos tu orden en archivo por 15 días tras emitir una cotización técnica.</li>
             </ul>
           </div>
         </div>
         <div class="col-lg-6">
           <div class="media-card h-100">
-            <span class="eyebrow">Multimedia · Seguimiento de citas</span>
-            <h2 class="h4 mb-2">Explicación hablada y demostración de cancelación</h2>
-            <p class="small text-secondary mb-2">Reproduce el audio explicativo o revisa en el vídeo cómo opera la gestión dinámica en JavaScript.</p>
+            <span class="eyebrow">Soporte al cliente · Audio</span>
+            <h2 class="h4 mb-2">Seguimiento y entrega de tu equipo</h2>
+            <p class="small text-secondary mb-2">Escucha cómo notificamos cada etapa del diagnóstico y qué debes presentar al retirar tu portátil.</p>
             <audio class="media-audio mb-3" controls preload="metadata">
               <source src="media/audio-reserva.mp3" type="audio/mpeg">
               Tu navegador no admite audio HTML5.
             </audio>
-            <video id="video-reserva" class="media-video" controls preload="metadata" poster="assets/img/hero-taller.jpg">
-              <source src="media/demo-repair-path.mp4#t=89" type="video/mp4">
-              <track kind="subtitles" src="media/demo-repair-path.vtt" srclang="es" label="Español" default>
-              Tu navegador no admite vídeo HTML5.
-            </video>
+            <div class="copy-box">
+              <p id="correo-seguimiento" class="copy-code-text">contacto@repairpath.co</p>
+              <button type="button" class="copy-btn" data-copy-target="correo-seguimiento">Copiar correo</button>
+            </div>
           </div>
         </div>
       </section>
@@ -182,8 +176,8 @@
       <div class="row g-4">
         <div class="col-md-5">
           <h3>Repair Path · Medellín</h3>
-          <p class="small mb-2">Aplicación web académica de <strong>Daniel García Medina</strong> · Electiva I — Diseño de aplicaciones web I.</p>
-          <p class="small mb-0 font-mono">Estado gestionado localmente en el navegador.</p>
+          <p class="small mb-2">Taller especializado en diagnóstico, mantenimiento térmico y actualización de portátiles en El Poblado, Medellín.</p>
+          <p class="small mb-0 font-mono">Calle 10 # 42-18 · Colombia (UTC-5).</p>
         </div>
         <div class="col-md-4">
           <h4>Mapa del sitio</h4>
@@ -193,18 +187,18 @@
             <li><a href="reservar.html">Agendar cita</a></li>
             <li><a href="mi-reserva.html">Mi reserva</a></li>
             <li><a href="glosario-ayuda.html">Glosario y ayuda</a></li>
-            <li><a href="proyecto-video.html">Proyecto y vídeo</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
           </ul>
         </div>
         <div class="col-md-3">
-          <h4>Documentación</h4>
-          <p class="small mb-1">Revisa la evolución desde la Actividad 2:</p>
-          <a href="proyecto-video.html">Ver vídeo y arquitectura</a>
+          <h4>¿Necesitas ayuda?</h4>
+          <p class="small mb-1">Consulta nuestras guías técnicas:</p>
+          <a href="glosario-ayuda.html">Ir a Glosario y ayuda</a>
         </div>
       </div>
       <div class="footer-meta d-flex flex-wrap justify-content-between gap-2">
-        <span>© 2026 Repair Path · Actividad 4 — Unidad de Aprendizaje II</span>
-        <span>Corporación Universitaria Iberoamericana</span>
+        <span>© 2026 Repair Path · Todos los derechos reservados</span>
+        <span>Medellín, Colombia</span>
       </div>
     </div>
   </footer>
