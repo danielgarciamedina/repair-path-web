@@ -16,8 +16,13 @@
 
   <div class="academic-bar">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>REPAIR PATH · AGENDAMIENTO EN LÍNEA</span>
-      <span class="hide-xs">Sin pagos anticipados · Reprogramación gratuita en horario UTC-5</span>
+      <span>REPAIR PATH · AGENDAMIENTO EN LÍNEA <span class="hide-xs">· Horario Colombia (UTC-5)</span></span>
+      <div class="a11y-toolbar" role="region" aria-label="Controles de accesibilidad visual">
+        <button type="button" id="btn-toggle-contrast" class="a11y-btn" aria-pressed="false">Alto contraste</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="sm" aria-pressed="false" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="md" aria-pressed="true" aria-label="Tamaño de texto estándar">A</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="lg" aria-pressed="false" aria-label="Ampliar tamaño de texto">A+</button>
+      </div>
     </div>
   </div>
 
@@ -55,7 +60,7 @@
         </p>
         <ol class="step-pills" aria-label="Progreso de la reserva">
           <li id="step-1" class="done"><span class="num">1</span>Servicio</li>
-          <li id="step-2" class="active"><span class="num">2</span>Fecha y horario</li>
+          <li id="step-2" class="active" aria-current="step"><span class="num">2</span>Fecha y horario</li>
           <li id="step-3"><span class="num">3</span>Datos y confirmación</li>
         </ol>
       </div>
@@ -83,10 +88,12 @@
 
             <!-- Paso 2 -->
             <div class="mb-4">
-              <label for="fecha-input" class="form-label fw-bold">2. Elige fecha y bloque disponible (UTC-5)</label>
-              <input type="date" id="fecha-input" class="form-control mb-3 border-secondary" value="2026-12-05" min="2026-11-28" max="2027-03-31" required>
+              <label for="fecha-input" class="form-label fw-bold">2. Elige fecha y bloque disponible (lunes a sábado, UTC-5)</label>
+              <input type="date" id="fecha-input" class="form-control mb-1 border-secondary" value="" min="2026-12-12" max="2027-06-30" aria-describedby="ayuda-fecha err-fecha" required>
+              <div id="ayuda-fecha" class="form-text mb-2">Atención presencial de lunes a sábado. Los domingos no hay recepción en taller.</div>
+              <div id="err-fecha" class="field-error d-none mb-2" role="alert"></div>
               <input type="hidden" id="hora-input" value="">
-              <div class="slot-grid" role="group" aria-label="Horarios de visita disponibles">
+              <div class="slot-grid" role="group" aria-label="Horarios de visita disponibles" aria-describedby="err-hora">
                 <button type="button" class="slot-btn" data-slot="09:00 - 09:30" aria-pressed="false">
                   <span>09:00</span><small>Disponible</small>
                 </button>
@@ -106,6 +113,7 @@
                   <span>16:00</span><small>Disponible</small>
                 </button>
               </div>
+              <div id="err-hora" class="field-error d-none mt-2" role="alert"></div>
               <p class="small text-secondary mt-2 mb-0">El pago se realiza directamente en el taller una vez completado el servicio.</p>
             </div>
 
@@ -115,15 +123,18 @@
               <div class="row g-3">
                 <div class="col-md-6">
                   <label for="cliente-input" class="form-label">Nombre completo</label>
-                  <input type="text" id="cliente-input" class="form-control border-secondary" placeholder="Ej. Laura Restrepo Montoya" required>
+                  <input type="text" id="cliente-input" class="form-control border-secondary" placeholder="Ej. Laura Restrepo Montoya" autocomplete="name" aria-describedby="err-cliente" required>
+                  <div id="err-cliente" class="field-error d-none" role="alert"></div>
                 </div>
                 <div class="col-md-6">
                   <label for="correo-input" class="form-label">Correo electrónico</label>
-                  <input type="email" id="correo-input" class="form-control border-secondary" placeholder="Ej. laura@correo.co" required>
+                  <input type="email" id="correo-input" class="form-control border-secondary" placeholder="Ej. laura@correo.co" autocomplete="email" aria-describedby="err-correo" required>
+                  <div id="err-correo" class="field-error d-none" role="alert"></div>
                 </div>
                 <div class="col-12">
                   <label for="equipo-input" class="form-label">Marca, modelo y síntoma principal</label>
-                  <textarea id="equipo-input" rows="2" class="form-control border-secondary" placeholder="Ej. Dell XPS 13 · Se calienta y apaga al abrir varios programas" required></textarea>
+                  <textarea id="equipo-input" rows="2" class="form-control border-secondary" placeholder="Ej. Dell XPS 13 · Se calienta y apaga al abrir varios programas" aria-describedby="err-equipo" required></textarea>
+                  <div id="err-equipo" class="field-error d-none" role="alert"></div>
                 </div>
               </div>
             </div>
@@ -250,10 +261,14 @@
             <span class="eyebrow">Guía rápida · Audio</span>
             <h2 class="h4 mb-2">Consejos para preparar tu cita</h2>
             <p class="small text-secondary mb-2">Escucha qué información nos ayuda a acelerar la revisión de tu equipo desde el primer minuto.</p>
-            <audio class="media-audio" controls preload="metadata">
+            <audio class="media-audio" controls preload="metadata" aria-label="Audio con consejos para preparar tu cita técnica">
               <source src="media/audio-reservar.mp3" type="audio/mpeg">
               Tu navegador no admite audio HTML5.
             </audio>
+            <details class="rp-transcript">
+              <summary>Ver transcripción textual del audio</summary>
+              <p>«Para agilizar tu cita, trae tu portátil junto con su cargador original y anota en qué momento aparece la falla. Te recomendamos hacer una copia de seguridad previa de tus archivos importantes. Al confirmar tu horario recibirás un código de referencia para presentar en recepción.»</p>
+            </details>
             <div class="callout-sand small mt-3 mb-0">
               <strong>Recuerda:</strong> si necesitas cambiar de día u hora más adelante, puedes hacerlo sin penalización desde <a class="detail-link" href="mi-reserva.html">Mi reserva</a>.
             </div>

@@ -16,8 +16,13 @@
 
   <div class="academic-bar">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>REPAIR PATH · CATÁLOGO DE SERVICIOS</span>
-      <span class="hide-xs">Precios claros y garantía escrita · <a href="reservar.html">Agendar visita</a></span>
+      <span>REPAIR PATH · CATÁLOGO DE SERVICIOS <span class="hide-xs">· Precios claros y garantía escrita</span></span>
+      <div class="a11y-toolbar" role="region" aria-label="Controles de accesibilidad visual">
+        <button type="button" id="btn-toggle-contrast" class="a11y-btn" aria-pressed="false">Alto contraste</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="sm" aria-pressed="false" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="md" aria-pressed="true" aria-label="Tamaño de texto estándar">A</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="lg" aria-pressed="false" aria-label="Ampliar tamaño de texto">A+</button>
+      </div>
     </div>
   </div>
 
@@ -64,6 +69,33 @@
             <img src="assets/img/servicio-diagnostico.jpg" alt="Interior de un portátil abierto mostrando placa base, tubos de cobre de disipación y ventilador sobre tapete azul antiestático." width="1280" height="720">
             <figcaption>Inspección interna del sistema térmico y de la placa principal bajo protocolo <a class="term-link" href="glosario-ayuda.html#term-esd">ESD</a>.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <!-- Asistente rápido por síntoma -->
+      <section id="asistente-sintomas" class="rp-card rp-card-teal mb-5" aria-labelledby="titulo-asistente">
+        <span class="eyebrow">Orientador interactivo · Elige según tu caso</span>
+        <h2 id="titulo-asistente" class="h4 mb-2">¿Qué síntoma presenta tu portátil?</h2>
+        <p class="small text-secondary mb-3">
+          Selecciona el comportamiento más parecido al de tu equipo para identificar al instante el servicio recomendado, su tarifa base y duración.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Síntomas frecuentes del portátil">
+          <button type="button" class="symptom-btn" data-servicio="diagnostico" aria-pressed="false">No enciende o se apaga solo</button>
+          <button type="button" class="symptom-btn" data-servicio="mantenimiento" aria-pressed="false">Se calienta o el ventilador suena fuerte</button>
+          <button type="button" class="symptom-btn" data-servicio="actualizacion" aria-pressed="false">Tarda mucho en iniciar o se traba</button>
+          <button type="button" class="symptom-btn" data-servicio="pantalla" aria-pressed="false">Pantalla rota, líneas o parpadeo</button>
+          <button type="button" class="symptom-btn" data-servicio="datos" aria-pressed="false">Necesito rescatar archivos importantes</button>
+        </div>
+        <div id="sintoma-resultado" class="callout-brand d-none" aria-live="polite">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+            <strong id="sintoma-titulo"></strong>
+            <span id="sintoma-meta" class="font-mono small fw-bold"></span>
+          </div>
+          <p id="sintoma-desc" class="small mb-3"></p>
+          <div class="d-flex flex-wrap gap-2">
+            <a id="sintoma-cta" class="btn-rp-primary" href="reservar.html">Agendar este servicio</a>
+            <a id="sintoma-detalle" class="btn-rp-secondary" href="#detalle-diagnostico">Ver ficha técnica</a>
+          </div>
         </div>
       </section>
 
@@ -271,10 +303,14 @@
         <span class="eyebrow">Orientación técnica · Audio</span>
         <h2 class="h4 mb-2">¿Conviene mantenimiento preventivo o actualización de disco?</h2>
         <p class="small text-secondary mb-2">Escucha esta recomendación rápida para elegir el servicio que mejor se ajusta a los síntomas de tu portátil.</p>
-        <audio class="media-audio" controls preload="metadata">
+        <audio class="media-audio" controls preload="metadata" aria-label="Audio de orientación sobre mantenimiento preventivo y actualización de disco">
           <source src="media/audio-servicios.mp3" type="audio/mpeg">
           Tu navegador no admite audio HTML5.
         </audio>
+        <details class="rp-transcript">
+          <summary>Ver transcripción textual del audio</summary>
+          <p>«Si tu portátil se calienta o el ventilador suena demasiado, te conviene un mantenimiento preventivo con cambio de pasta térmica. Si el problema es lentitud al encender o abrir programas, una unidad SSD NVMe y ampliación de memoria RAM hacen la diferencia. Cuando no conoces la causa exacta, comienza siempre por el diagnóstico integral de treinta minutos.»</p>
+        </details>
       </section>
     </div>
   </main>

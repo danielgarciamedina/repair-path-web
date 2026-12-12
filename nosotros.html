@@ -16,8 +16,13 @@
 
   <div class="academic-bar">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>REPAIR PATH · LABORATORIO TÉCNICO EN MEDELLÍN</span>
-      <span class="hide-xs">Transparencia, medición real y garantía por escrito</span>
+      <span>REPAIR PATH · LABORATORIO TÉCNICO EN MEDELLÍN <span class="hide-xs">· Garantía por escrito</span></span>
+      <div class="a11y-toolbar" role="region" aria-label="Controles de accesibilidad visual">
+        <button type="button" id="btn-toggle-contrast" class="a11y-btn" aria-pressed="false">Alto contraste</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="sm" aria-pressed="false" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="md" aria-pressed="true" aria-label="Tamaño de texto estándar">A</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="lg" aria-pressed="false" aria-label="Ampliar tamaño de texto">A+</button>
+      </div>
     </div>
   </div>
 
@@ -152,10 +157,14 @@
             <span class="eyebrow">Nuestro taller · Audio</span>
             <h2 class="h4 mb-2">Historia y filosofía de Repair Path</h2>
             <p class="small text-secondary mb-2">Escucha cómo nació nuestro laboratorio y por qué trabajamos bajo citas programadas.</p>
-            <audio class="media-audio" controls preload="metadata">
+            <audio class="media-audio" controls preload="metadata" aria-label="Audio con la historia y filosofía de servicio de Repair Path">
               <source src="media/audio-nosotros.mp3" type="audio/mpeg">
               Tu navegador no admite audio HTML5.
             </audio>
+            <details class="rp-transcript">
+              <summary>Ver transcripción textual del audio</summary>
+              <p>«Repair Path nació en Medellín con una idea sencilla: ofrecer servicio técnico transparente, puntual y medible. Trabajamos con cita previa, protección antiestática en cada estación y cotización previa por escrito para que siempre tengas el control sobre tu equipo.»</p>
+            </details>
           </div>
 
           <div class="rp-card rp-card-teal">

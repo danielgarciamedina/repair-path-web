@@ -16,8 +16,13 @@
 
   <div class="academic-bar">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>REPAIR PATH · GLOSARIO TÉCNICO Y SOPORTE</span>
-      <span class="hide-xs">Definiciones claras para cuidar mejor tu portátil</span>
+      <span>REPAIR PATH · GLOSARIO TÉCNICO Y SOPORTE <span class="hide-xs">· Definiciones claras</span></span>
+      <div class="a11y-toolbar" role="region" aria-label="Controles de accesibilidad visual">
+        <button type="button" id="btn-toggle-contrast" class="a11y-btn" aria-pressed="false">Alto contraste</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="sm" aria-pressed="false" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="md" aria-pressed="true" aria-label="Tamaño de texto estándar">A</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="lg" aria-pressed="false" aria-label="Ampliar tamaño de texto">A+</button>
+      </div>
     </div>
   </div>
 
@@ -71,6 +76,21 @@
       <section id="glosario-hardware" class="mb-5" aria-labelledby="titulo-hardware">
         <span class="eyebrow">Diccionario técnico · Reparación de portátiles</span>
         <h2 id="titulo-hardware" class="mb-3">Términos técnicos de hardware y laboratorio</h2>
+        <div class="rp-card mb-3">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-9">
+              <label for="buscar-termino" class="form-label fw-bold">Filtrar términos del glosario</label>
+              <input type="search" id="buscar-termino" class="form-control border-secondary" placeholder="Ej. SSD, pasta térmica, BIOS, pantalla, batería...">
+            </div>
+            <div class="col-md-3 d-grid">
+              <button type="button" id="limpiar-glosario" class="btn-rp-secondary d-none">Limpiar búsqueda</button>
+            </div>
+          </div>
+          <p id="glosario-contador" class="small text-secondary mt-2 mb-0" role="status" aria-live="polite">Mostrando 8 términos técnicos disponibles.</p>
+        </div>
+        <div id="glosario-vacio" class="callout-sand mb-3 d-none">
+          <strong>Sin coincidencias.</strong> Prueba otra palabra clave como <em>RAM</em>, <em>NVMe</em>, <em>ESD</em> o <em>BIOS</em>.
+        </div>
         <div class="row g-3">
           <div class="col-md-6" id="term-diagnostico">
             <article class="rp-card rp-card-accent">
@@ -248,10 +268,14 @@
         <span class="eyebrow">Cuidado preventivo · Audio</span>
         <h2 class="h4 mb-2">Tres hábitos simples para evitar el sobrecalentamiento</h2>
         <p class="small text-secondary mb-2">Escucha nuestras recomendaciones básicas de ventilación, superficie de uso y mantenimiento anual.</p>
-        <audio class="media-audio" controls preload="metadata">
+        <audio class="media-audio" controls preload="metadata" aria-label="Audio con tres hábitos simples para evitar el sobrecalentamiento">
           <source src="media/audio-glosario.mp3" type="audio/mpeg">
           Tu navegador no admite audio HTML5.
         </audio>
+        <details class="rp-transcript">
+          <summary>Ver transcripción textual del audio</summary>
+          <p>«Tres hábitos sencillos prolongan la vida de tu portátil: úsalo siempre sobre superficies planas y rígidas para no obstruir las rejillas de aire, realiza una limpieza interna con cambio de pasta térmica cada doce a dieciocho meses, y evita descargar la batería por completo de forma frecuente.»</p>
+        </details>
       </section>
     </div>
   </main>

@@ -16,8 +16,13 @@
 
   <div class="academic-bar">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>REPAIR PATH · GESTIÓN DE CITAS</span>
-      <span class="hide-xs">Consulta, cambia tu horario o cancela sin costo</span>
+      <span>REPAIR PATH · GESTIÓN DE CITAS <span class="hide-xs">· Reprogramación y cancelación gratuita</span></span>
+      <div class="a11y-toolbar" role="region" aria-label="Controles de accesibilidad visual">
+        <button type="button" id="btn-toggle-contrast" class="a11y-btn" aria-pressed="false">Alto contraste</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="sm" aria-pressed="false" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="md" aria-pressed="true" aria-label="Tamaño de texto estándar">A</button>
+        <button type="button" class="a11y-btn a11y-scale-btn" data-scale="lg" aria-pressed="false" aria-label="Ampliar tamaño de texto">A+</button>
+      </div>
     </div>
   </div>
 
@@ -140,8 +145,8 @@
               <p class="small mb-2"><strong>Pasos rápidos:</strong></p>
               <ol class="rp-list-ol mb-0">
                 <li>Ubica tu tarjeta de reserva mediante el código <span class="font-mono">RP-2026-XXXX</span>.</li>
-                <li>Pulsa <strong>Cambiar horario</strong> para mover la visita al siguiente turno libre.</li>
-                <li>Si no puedes asistir, selecciona <strong>Cancelar cita</strong> para liberar el cupo.</li>
+                <li>Pulsa <strong>Reprogramar fecha u hora</strong> para elegir un nuevo día hábil y franja UTC-5.</li>
+                <li>Si no puedes asistir, selecciona <strong>Cancelar cita</strong>, confirma tu decisión y, si fue un error, utiliza <strong>Deshacer cancelación</strong>.</li>
               </ol>
             </div>
             <h3 class="h6 mt-3">Condiciones de atención</h3>
@@ -157,10 +162,14 @@
             <span class="eyebrow">Soporte al cliente · Audio</span>
             <h2 class="h4 mb-2">Seguimiento y entrega de tu equipo</h2>
             <p class="small text-secondary mb-2">Escucha cómo notificamos cada etapa del diagnóstico y qué debes presentar al retirar tu portátil.</p>
-            <audio class="media-audio mb-3" controls preload="metadata">
+            <audio class="media-audio mb-2" controls preload="metadata" aria-label="Audio sobre seguimiento de citas y entrega del equipo">
               <source src="media/audio-reserva.mp3" type="audio/mpeg">
               Tu navegador no admite audio HTML5.
             </audio>
+            <details class="rp-transcript mb-3">
+              <summary>Ver transcripción textual del audio</summary>
+              <p>«Desde Mi reserva puedes revisar el estado de tu cita, cambiar el bloque horario o cancelar sin ningún costo. Recuerda presentar tu código de referencia al retirar tu portátil; entregamos cada equipo únicamente a su titular junto con su garantía por escrito.»</p>
+            </details>
             <div class="copy-box">
               <p id="correo-seguimiento" class="copy-code-text">contacto@repairpath.co</p>
               <button type="button" class="copy-btn" data-copy-target="correo-seguimiento">Copiar correo</button>

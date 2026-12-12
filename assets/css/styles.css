@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Repair Path - Hoja de estilos principal (Actividad 4)
-   Identidad visual heredada de Actividad 2 + Bootstrap 5 + Accesibilidad WCAG 2.2
+   Repair Path - Hoja de estilos principal (Iteración ágil WCAG 2.2)
+   Identidad visual consolidada + Bootstrap 5 + Accesibilidad AA/AAA
    ========================================================================== */
 
 :root {
@@ -32,17 +32,86 @@
   --shadow-md: 0 8px 24px rgba(27, 42, 61, 0.09);
 }
 
-/* Base y facilidad de selección para copiar */
+/* Preferencias persistentes de escala tipográfica accesible (WCAG 1.4.4) */
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
+html[data-font-scale="sm"] {
+  font-size: 15px;
+}
+
+html[data-font-scale="lg"] {
+  font-size: 18px;
+}
+
+/* Modo Alto Contraste AAA (>= 7:1) (WCAG 1.4.3 / 1.4.6) */
+html[data-contrast="high"] {
+  --ink: #000000;
+  --muted: #1E293B;
+  --brand: #0B2E59;
+  --brand-dark: #061D3A;
+  --brand-tint: #DCEBFA;
+  --teal: #054A44;
+  --teal-dark: #02332E;
+  --teal-tint: #D1F0EC;
+  --paper: #FFFFFF;
+  --canvas: #FFFFFF;
+  --sand: #F1F5F9;
+  --line: #000000;
+  --line-soft: #334155;
+  --danger: #8A1C14;
+  --danger-tint: #FDE2DF;
+  --focus: #9A3412;
+}
+
+html[data-contrast="high"] .rp-card,
+html[data-contrast="high"] .media-card,
+html[data-contrast="high"] .rp-figure {
+  border: 2px solid #000000;
+  box-shadow: none;
+}
+
+html[data-contrast="high"] .rp-footer {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+html[data-contrast="high"] .rp-footer a {
+  color: #FFE58F;
+}
+
+html[data-contrast="high"] a:focus-visible,
+html[data-contrast="high"] button:focus-visible,
+html[data-contrast="high"] input:focus-visible,
+html[data-contrast="high"] select:focus-visible,
+html[data-contrast="high"] textarea:focus-visible,
+html[data-contrast="high"] summary:focus-visible {
+  outline: 4px solid #000000 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px #FFDD00 !important;
+}
+
+/* Respeto por reducción de movimiento (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Base y facilidad de selección para copiar */
 body {
   margin: 0;
   background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   user-select: text;
@@ -80,20 +149,54 @@ summary:focus-visible {
   outline-offset: 3px !important;
 }
 
-/* Franja superior académica */
+/* Franja superior de ubicación y controles de accesibilidad */
 .academic-bar {
   background-color: var(--sand);
   border-bottom: 1px solid var(--line-soft);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--ink);
-  padding: 7px 0;
+  padding: 6px 0;
 }
 
 .academic-bar a {
   color: var(--brand);
   font-weight: 600;
   text-underline-offset: 3px;
+}
+
+.a11y-toolbar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.a11y-btn {
+  background-color: var(--paper);
+  border: 1.5px solid var(--brand);
+  color: var(--brand);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  min-height: 36px;
+  min-width: 36px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  line-height: 1.1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.a11y-btn:hover {
+  background-color: var(--brand-tint);
+  color: var(--brand-dark);
+}
+
+.a11y-btn[aria-pressed="true"] {
+  background-color: var(--brand);
+  color: var(--paper);
+  border-color: var(--brand-dark);
 }
 
 /* Encabezado y navegación */
@@ -132,6 +235,9 @@ summary:focus-visible {
   color: var(--ink);
   font-weight: 600;
   font-size: 0.94rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   padding: 0.55rem 0.85rem !important;
   border-radius: var(--radius-sm);
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -254,6 +360,15 @@ h4 {
   color: var(--ink);
 }
 
+.callout-danger {
+  background-color: var(--danger-tint);
+  border: 1.5px solid var(--danger);
+  border-left: 5px solid var(--danger);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem;
+  color: var(--ink);
+}
+
 /* Tarjetas y superficies */
 .rp-card {
   background-color: var(--paper);
@@ -272,6 +387,11 @@ h4 {
 
 .rp-card-teal {
   border-top: 4px solid var(--teal);
+}
+
+.rp-card-recommended {
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 110, 102, 0.16);
 }
 
 /* Etiquetas / Badges */
@@ -299,7 +419,7 @@ h4 {
   border-color: var(--danger);
 }
 
-/* Botones de alto contraste (altura mínima >= 44px) */
+/* Botones de alto contraste (altura mínima >= 44px, WCAG 2.5.8) */
 .btn-rp-primary {
   background-color: var(--brand);
   border: 2px solid var(--brand);
@@ -313,6 +433,7 @@ h4 {
   justify-content: center;
   gap: 0.45rem;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -336,6 +457,7 @@ h4 {
   justify-content: center;
   gap: 0.45rem;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .btn-rp-secondary:hover,
@@ -357,6 +479,7 @@ h4 {
   justify-content: center;
   gap: 0.45rem;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .btn-rp-teal:hover,
@@ -379,6 +502,7 @@ h4 {
   justify-content: center;
   gap: 0.45rem;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .btn-rp-danger:hover,
@@ -387,7 +511,54 @@ h4 {
   color: #7D231B;
 }
 
-/* Botón de copiar y bloques copiables */
+.btn-rp-danger-solid {
+  background-color: var(--danger);
+  border: 2px solid var(--danger);
+  color: var(--paper);
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.btn-rp-danger-solid:hover,
+.btn-rp-danger-solid:focus {
+  background-color: #7D231B;
+  border-color: #7D231B;
+  color: var(--paper);
+}
+
+/* Botones de asistente por síntoma (servicios.html) */
+.symptom-btn {
+  background-color: var(--paper);
+  border: 2px solid var(--brand);
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 0.9rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.symptom-btn:hover {
+  background-color: var(--brand-tint);
+  color: var(--brand-dark);
+}
+
+.symptom-btn[aria-pressed="true"] {
+  background-color: var(--teal);
+  border-color: var(--teal-dark);
+  color: var(--paper);
+}
+
+/* Botón de copiar y bloques copiables (WCAG 2.5.8 >= 44px) */
 .copy-box {
   background-color: var(--sand);
   border: 1px solid var(--line);
@@ -415,10 +586,11 @@ h4 {
   border: 1.5px solid var(--brand);
   color: var(--brand);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 6px 12px;
-  min-height: 36px;
+  padding: 8px 14px;
+  min-height: 44px;
+  min-width: 44px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -432,6 +604,64 @@ h4 {
   background-color: var(--teal);
   border-color: var(--teal);
   color: var(--paper);
+}
+
+/* Transcripciones accesibles de audio (WCAG 1.2.1) */
+.rp-transcript {
+  margin-top: 0.75rem;
+  background-color: var(--sand);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+}
+
+.rp-transcript summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--brand);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.rp-transcript p {
+  margin: 0.55rem 0 0.15rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+/* Errores accesibles por campo (WCAG 3.3.1 / 3.3.3) */
+.field-error {
+  color: var(--danger);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+}
+
+.form-control[aria-invalid="true"],
+.form-select[aria-invalid="true"] {
+  border-color: var(--danger) !important;
+  border-width: 2px !important;
+  background-color: var(--danger-tint);
+}
+
+/* Paneles inline de reprogramación y confirmación de cancelación */
+.reschedule-panel,
+.cancel-confirm-panel {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.reschedule-panel {
+  background-color: var(--brand-tint);
+  border: 1.5px solid var(--brand);
+}
+
+.cancel-confirm-panel {
+  background-color: var(--danger-tint);
+  border: 1.5px solid var(--danger);
 }
 
 /* Enlaces a términos técnicos y detalles */
@@ -606,24 +836,6 @@ h4 {
   margin-top: 0.5rem;
 }
 
-.chapter-btn {
-  background-color: var(--sand);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  min-height: 36px;
-}
-
-.chapter-btn:hover {
-  background-color: var(--brand-tint);
-  border-color: var(--brand);
-  color: var(--brand);
-}
-
 /* Selector interactivo de horarios (reservar.html) */
 .slot-grid {
   display: grid;
@@ -727,20 +939,6 @@ h4 {
 .step-pills li.done .num {
   background-color: var(--teal);
   color: var(--paper);
-}
-
-/* Bloques de código */
-.code-snippet {
-  background-color: #162231;
-  color: #F1F5F9;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  line-height: 1.55;
-  padding: 1rem 1.15rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--brand);
-  overflow-x: auto;
-  margin: 0;
 }
 
 /* Pie de página */
